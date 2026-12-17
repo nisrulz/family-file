@@ -1,0 +1,415 @@
+/* A4 print and Save as PDF. */
+
+@page {
+  size: A4;
+  margin: 14mm 12mm 14mm;
+}
+
+/* The print sheet holds every section. The wizard shows one page at a time. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 10pt;
+    height: auto;
+    overflow: visible !important;
+  }
+
+  .wiz-root,
+  .menu {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+  }
+
+  .no-print,
+  .field-hint,
+  .tip,
+  .custom-head p {
+    display: none !important;
+  }
+
+  .card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff !important;
+    padding: 0;
+    margin: 0 0 9pt;
+    break-inside: auto;
+  }
+
+  .print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5pt solid #000;
+    padding-bottom: 5pt;
+    margin-bottom: 10pt;
+    font-size: 8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .print-head b {
+    font-size: 9pt;
+    letter-spacing: 0.1em;
+  }
+
+  h2 {
+    font-size: 12pt;
+    margin: 13pt 0 7pt;
+    padding-bottom: 3pt;
+    border-bottom: 0.75pt solid #333;
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  h2 .num {
+    color: #555;
+    font-size: 10pt;
+  }
+
+  .lead {
+    margin: 0 0 8pt;
+    font-size: 8.5pt;
+    color: #444;
+  }
+
+  .card-body {
+    padding: 0;
+  }
+
+  .grid {
+    gap: 3pt 10pt;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field {
+    grid-column: span var(--span, 1);
+  }
+
+  .panes {
+    grid-template-columns: 1fr 1fr;
+    gap: 12pt;
+  }
+
+  .pane {
+    border: 0.5pt solid #bbb;
+    background: #fff;
+    padding: 8pt 9pt;
+    break-inside: avoid;
+  }
+
+  .lbl {
+    font-size: 6.6pt;
+    color: #555;
+    letter-spacing: 0.04em;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 9pt;
+    padding: 1.5pt 0;
+    min-height: 0;
+    border: 0;
+    border-bottom: 0.5pt dotted #888;
+    border-radius: 0;
+    background: transparent !important;
+    color: #000;
+  }
+
+  textarea {
+    overflow: visible;
+    resize: none;
+    line-height: 1.35;
+    height: auto;
+    field-sizing: content;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: transparent !important;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  select {
+    background-image: none;
+    padding-right: 0;
+    appearance: none;
+  }
+
+  select:not(.has-val) {
+    color: transparent;
+  }
+
+  input[type="date"]:not(.has-val)::-webkit-datetime-edit {
+    color: transparent;
+  }
+
+  .note {
+    background: #fff !important;
+    border: 0.5pt solid #999;
+    color: #222;
+    font-size: 8pt;
+    padding: 5pt 7pt;
+    break-inside: avoid;
+  }
+
+  /* Lists */
+
+  .list-block {
+    margin-top: 9pt;
+  }
+
+  .list-title {
+    font-size: 7pt;
+    color: #000;
+    margin-bottom: 3pt;
+    break-after: avoid;
+  }
+
+  .row-head {
+    display: none;
+  }
+
+  .row {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1.5pt 14pt;
+    border: 0;
+    border-bottom: 0.5pt solid #ddd;
+    border-radius: 0;
+    padding: 2.5pt 0;
+    background: transparent !important;
+    break-inside: avoid;
+  }
+
+  .cell {
+    display: flex;
+    align-items: baseline;
+    gap: 3pt;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cell:has(input:placeholder-shown, textarea:placeholder-shown) {
+    display: none;
+  }
+
+  [data-list="identity"] .cell:has(input:placeholder-shown, textarea:placeholder-shown) {
+    display: flex;
+  }
+
+  .row.is-empty {
+    display: none;
+  }
+
+  [data-list="review"] .row.is-empty,
+  [data-list="identity"] .row.is-empty {
+    display: flex;
+  }
+
+  .pl {
+    display: inline;
+    font-size: 5.8pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #666;
+    white-space: nowrap;
+  }
+
+  .cell-fixed .pl {
+    display: none;
+  }
+
+  .row input,
+  .row select,
+  .row textarea {
+    width: auto;
+    max-width: 100%;
+    field-sizing: content;
+    border-bottom: 0.5pt dotted #999;
+    font-size: 8.6pt;
+    padding: 0;
+  }
+
+  .cell-static {
+    font-size: 8.6pt;
+    padding: 0;
+    color: #000;
+    font-weight: 600;
+    white-space: normal;
+  }
+
+  .cell-check {
+    gap: 4pt;
+    min-height: 0;
+  }
+
+  .cell-check .pl {
+    display: none;
+  }
+
+  .cell-check input[type="checkbox"] {
+    width: 9pt;
+    height: 9pt;
+    min-height: 0;
+    border: 0.5pt solid #000;
+    appearance: none;
+    background: #fff;
+  }
+
+  .cell-check input[type="checkbox"]:checked {
+    background: #000;
+  }
+
+  /* Custom rows */
+
+  .custom {
+    border-top: 0.5pt dashed #bbb;
+    padding-top: 5pt;
+    margin-top: 8pt;
+    break-inside: avoid;
+  }
+
+  body:not(.print-all) .custom.is-empty {
+    display: none;
+  }
+
+  .custom-head h3 {
+    font-size: 7pt;
+    color: #000;
+  }
+
+  .custom-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2pt 12pt;
+    margin-top: 2pt;
+    break-inside: avoid;
+  }
+
+  .custom-row input,
+  .custom-row textarea {
+    width: auto;
+    field-sizing: content;
+    border-bottom: 0.5pt dotted #999;
+    font-size: 8.6pt;
+    padding: 0;
+  }
+
+  .custom-row input:first-child {
+    font-weight: 600;
+  }
+
+  /* Summary sheet */
+
+  .summary {
+    background: #fff !important;
+  }
+
+  .sum-head {
+    border-bottom: 1pt solid #000;
+    padding-bottom: 8pt;
+    margin-bottom: 10pt;
+  }
+
+  .eyebrow {
+    color: #000;
+    font-size: 7pt;
+  }
+
+  .sum-head h1 {
+    font-size: 20pt;
+    margin-bottom: 4pt;
+  }
+
+  .sum-meta {
+    color: #444;
+    font-size: 8pt;
+  }
+
+  .sum-grid {
+    gap: 6pt;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .blk {
+    border: 0.5pt solid #bbb;
+    background: #fff;
+    padding: 7pt 8pt;
+    break-inside: avoid;
+  }
+
+  .blk h3 {
+    font-size: 6.6pt;
+    color: #000;
+  }
+
+  .blk p {
+    color: #222;
+    font-size: 8.2pt;
+    line-height: 1.4;
+  }
+
+  .first {
+    border: 0.5pt solid #999;
+    border-left: 2pt solid #000;
+    padding: 6pt 8pt;
+    margin-top: 7pt;
+    background: #fff !important;
+  }
+
+  .first h3 {
+    font-size: 6.6pt;
+    color: #000;
+  }
+
+  .first ol {
+    color: #222;
+    font-size: 8.2pt;
+    line-height: 1.45;
+  }
+
+  .fill.blank {
+    border-bottom: 0.5pt dotted #999;
+  }
+
+  .fineprint {
+    color: #555;
+    font-size: 7pt;
+    margin-top: 8pt;
+  }
+
+  #summary {
+    break-after: page;
+  }
+
+  body:not(.print-all) .card.is-empty {
+    display: none;
+  }
+
+  .foot {
+    font-size: 7.5pt;
+    margin-top: 10pt;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}

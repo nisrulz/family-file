@@ -1,0 +1,124 @@
+/*
+ * Line icons.
+ *
+ * Each icon is an SVG file in assets/icons. The files paint with currentColor,
+ * but an external SVG cannot inherit the page colour. So the file is used as a
+ * mask and the colour comes from background-color: currentColor.
+ *
+ * Usage: <span class="icon icon-info" aria-hidden="true"></span>
+ */
+
+.icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  vertical-align: -0.15em;
+}
+
+.icon-list {
+  -webkit-mask-image: url("../icons/list.svg");
+  mask-image: url("../icons/list.svg");
+}
+
+.icon-sliders {
+  -webkit-mask-image: url("../icons/sliders.svg");
+  mask-image: url("../icons/sliders.svg");
+}
+
+.icon-printer {
+  -webkit-mask-image: url("../icons/printer.svg");
+  mask-image: url("../icons/printer.svg");
+}
+
+.icon-arrow-left {
+  -webkit-mask-image: url("../icons/arrow-left.svg");
+  mask-image: url("../icons/arrow-left.svg");
+}
+
+.icon-arrow-right {
+  -webkit-mask-image: url("../icons/arrow-right.svg");
+  mask-image: url("../icons/arrow-right.svg");
+}
+
+.icon-info {
+  -webkit-mask-image: url("../icons/info.svg");
+  mask-image: url("../icons/info.svg");
+}
+
+.icon-plus {
+  -webkit-mask-image: url("../icons/plus.svg");
+  mask-image: url("../icons/plus.svg");
+}
+
+.icon-x {
+  -webkit-mask-image: url("../icons/x.svg");
+  mask-image: url("../icons/x.svg");
+}
+
+.icon-warning {
+  -webkit-mask-image: url("../icons/warning.svg");
+  mask-image: url("../icons/warning.svg");
+}
+
+.icon-download {
+  -webkit-mask-image: url("../icons/download.svg");
+  mask-image: url("../icons/download.svg");
+}
+
+.icon-upload {
+  -webkit-mask-image: url("../icons/upload.svg");
+  mask-image: url("../icons/upload.svg");
+}
+
+.icon-trash {
+  -webkit-mask-image: url("../icons/trash.svg");
+  mask-image: url("../icons/trash.svg");
+}
+
+.icon-heart {
+  -webkit-mask-image: url("../icons/heart.svg");
+  mask-image: url("../icons/heart.svg");
+}
+
+.icon-file-text {
+  -webkit-mask-image: url("../icons/file-text.svg");
+  mask-image: url("../icons/file-text.svg");
+}
+
+.icon-users {
+  -webkit-mask-image: url("../icons/users.svg");
+  mask-image: url("../icons/users.svg");
+}
+
+.icon-wallet {
+  -webkit-mask-image: url("../icons/wallet.svg");
+  mask-image: url("../icons/wallet.svg");
+}
+
+.icon-scale {
+  -webkit-mask-image: url("../icons/scale.svg");
+  mask-image: url("../icons/scale.svg");
+}
+
+.icon-sun {
+  -webkit-mask-image: url("../icons/sun.svg");
+  mask-image: url("../icons/sun.svg");
+}
+
+.icon-moon {
+  -webkit-mask-image: url("../icons/moon.svg");
+  mask-image: url("../icons/moon.svg");
+}
+
+.icon-check {
+  -webkit-mask-image: url("../icons/check.svg");
+  mask-image: url("../icons/check.svg");
+}
