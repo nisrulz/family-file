@@ -8,8 +8,10 @@ wishes. Keep the file in your browser. Print a clean A4 PDF when you need it.
 
 It works for a parent, a spouse, yourself, or anyone you care for. It covers
 the common case where one family member lives abroad. The two main people are
-called "Person 1" and "Person 2", with a free relationship field. Nothing
-assumes a mother and a father.
+called "Person 1" and "Person 2", with a free relationship field. When you fill
+in your own details, Person 1 is called "You". Nothing assumes a mother and a
+father. After the start page, the app asks who the details are for and uses
+"you" or "they" questions for the rest of the file.
 
 ## What you can do
 
@@ -33,9 +35,10 @@ Page 1 is a summary that a neighbour, doctor or ambulance driver can use.
 ## How to use it
 
 1. Open the app and read the short start page.
-2. Fill in what you know. Skip what you do not know. Answers save as you go.
-3. Open **Contents** to see progress, or **Settings** to export a backup.
-4. Print the file, choose **Save as PDF**, and keep a copy somewhere safe.
+2. Choose **Myself** or **Someone else** on the next page.
+3. Fill in what you know. Skip what you do not know. Answers save as you go.
+4. Open **Contents** to see progress, or **Settings** to export a backup.
+5. Print the file, choose **Save as PDF**, and keep a copy somewhere safe.
 
 You can come back later on the same browser. Your answers stay there until you
 delete them.

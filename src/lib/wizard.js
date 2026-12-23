@@ -201,6 +201,13 @@ export function buildSteps(sections, lists) {
       title: 'Family File',
       chapter: 0,
       chapterTitle: 'Start'
+    },
+    {
+      kind: 'who',
+      id: 'who',
+      title: 'Who are these details for?',
+      chapter: 0,
+      chapterTitle: 'Start'
     }
   ];
 
@@ -223,7 +230,12 @@ export function buildSteps(sections, lists) {
 
 /** Chapter menu items built from the wizard steps. */
 export function buildChapters(steps, sections) {
-  const chapters = [{ id: 'welcome', num: '', icon: 'file-text', label: 'Start', index: 0, steps: 1 }];
+  const startPages = steps.filter(
+    (step) => step.kind === 'welcome' || step.kind === 'who'
+  ).length;
+  const chapters = [
+    { id: 'welcome', num: '', icon: 'file-text', label: 'Start', index: 0, steps: startPages }
+  ];
 
   sections.forEach((section, index) => {
     const sectionSteps = steps.filter((step) => step.sectionId === section.id);

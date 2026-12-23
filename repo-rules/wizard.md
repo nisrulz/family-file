@@ -7,10 +7,17 @@ not the steps.
 
 ## How the steps are built
 
-- Welcome, then the form pages, then the review page.
+- Welcome, the who page (`who`), then the form pages, then the review page.
+  The who page asks who the details are for: `Myself` (`self`) or
+  `Someone else` (`other`).
+- `buildSteps` runs on the sections and lists for the chosen mode. Self mode
+  uses the localized sections and lists from `src/lib/copy.js`, so hidden
+  fields are already removed and page ids stay the same. Keep ids equal in
+  both modes.
 - A page holds at most 5 rows of fields (`MAX_ROWS`).
 - A grid that is too long is split into balanced chunks.
-- A pane (Person 1 or Person 2) is split into pages of at most 5 fields.
+- A pane (Person 1 or Person 2, or You and Person 2 in self mode) is split
+  into pages of at most 5 fields.
 - Long seeded lists (identity, review) are paged at 5 rows per step.
 - A section's `custom` block joins the last page when there is room. That page
   also gets an anchor id such as `custom-basics` for a deep link.
@@ -24,6 +31,9 @@ not the steps.
 - A hash on load wins over the saved step.
 - Keep ids stable. Tests and shared links use them.
 - Chapter menu entries use ids `welcome`, section ids and `finish`.
+- If no mode is saved yet, a form page, review link or chapter jump goes to
+  the who page first and continues to the linked page after the choice.
+  Changing the mode later keeps every answer.
 
 ## Layout
 

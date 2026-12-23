@@ -4,6 +4,7 @@
  * The state shape:
  *   {
  *     version: 2,
+ *     mode:    '' | 'other' | 'self',
  *     form:    { fieldKey: "text", ... },
  *     lists:   { listKey: [ { columnKey: "text" }, ... ] },
  *     custom:  { sectionId: [ { label, value }, ... ] },
@@ -12,6 +13,7 @@
  */
 
 import { allFields, isSafeDataKey } from './schema.js';
+import { normalizeMode } from './copy.js';
 
 export const STORAGE_KEY = 'family-file-v2';
 export const LEGACY_KEY = 'parent-emergency-log-v1';
@@ -156,7 +158,14 @@ export function createEmptyState(sections, lists) {
   const custom = {};
   for (const section of sections) custom[section.id] = [];
 
-  return { version: STATE_VERSION, form, lists: listState, custom, printAll: false };
+  return {
+    version: STATE_VERSION,
+    mode: '',
+    form,
+    lists: listState,
+    custom,
+    printAll: false
+  };
 }
 
 /**
@@ -180,6 +189,8 @@ export function normalizeState(input, sections, lists) {
   applyOptionAliases(allFields(sections), base.form);
   normalizeLists(input, lists, base.lists);
   normalizeCustom(input, sections, base.custom);
+  // Old files and backups have no mode. Their copy is the other-person voice.
+  base.mode = hasOwn(input, 'mode') ? normalizeMode(input.mode) : 'other';
   base.printAll = !!input.printAll;
   return base;
 }
@@ -202,6 +213,7 @@ export function loadState(storage, sections, lists) {
 function stateFields(state) {
   return {
     version: STATE_VERSION,
+    mode: normalizeMode(state.mode),
     form: state.form,
     lists: state.lists,
     custom: state.custom,

@@ -31,10 +31,19 @@
       @import="openImport"
     />
 
+    <WhoPanel
+      v-else-if="step.kind === 'who'"
+      :mode="state.mode"
+      @select="setMode"
+    />
+
     <StepCard
       v-else-if="step.kind === 'form'"
       :step="step"
       :model="state"
+      :mode="state.mode"
+      :lists="lists"
+      @change-mode="openWhoStep"
     />
 
     <ReviewPanel
@@ -51,6 +60,7 @@
     :can-back="canBack"
     :chapter-label="chapterLabel"
     :percent="wizardPercent"
+    :next-disabled="nextDisabled"
     @back="goBack"
     @next="goNext"
   />
@@ -68,6 +78,7 @@
   <SettingsMenu
     :open="settingsOpen"
     :print-all="printAll"
+    :mode="state.mode"
     @close="closeDialogs()"
     @print="printNow"
     @export="exportJson()"
@@ -75,6 +86,7 @@
     @examples="openExamples"
     @clear="clearAll"
     @toggle-print-all="setPrintAll"
+    @change-mode="setMode"
   />
 
   <ExampleLibrary
@@ -92,6 +104,7 @@
     :key="section.id"
     :section="section"
     :model="state"
+    :lists="lists"
     :number="String(index + 1).padStart(2, '0')"
   />
   <p class="foot">
@@ -115,6 +128,7 @@ import WizardTop from '../components/WizardTop.vue';
 import WizardNav from '../components/WizardNav.vue';
 import StepCard from '../components/StepCard.vue';
 import WelcomePanel from '../components/WelcomePanel.vue';
+import WhoPanel from '../components/WhoPanel.vue';
 import ReviewPanel from '../components/ReviewPanel.vue';
 import ChapterMenu from '../components/ChapterMenu.vue';
 import SettingsMenu from '../components/SettingsMenu.vue';
@@ -150,9 +164,32 @@ import { buildSummary } from '../lib/summary.js';
 import { computeProgress } from '../lib/progress.js';
 import { buildContentMap } from '../lib/overview.js';
 import { buildChapters, buildSteps } from '../lib/wizard.js';
+import {
+  effectiveMode,
+  isChosenMode,
+  localizeLists,
+  localizeSections
+} from '../lib/copy.js';
 
-const STEPS = buildSteps(SECTIONS, LISTS);
-const CHAPTERS = buildChapters(STEPS, SECTIONS);
+const SECTIONS_BY_MODE = {
+  other: SECTIONS,
+  self: localizeSections(SECTIONS, 'self')
+};
+const LISTS_BY_MODE = {
+  other: LISTS,
+  self: localizeLists(LISTS, 'self')
+};
+const STEPS_BY_MODE = {
+  other: buildSteps(SECTIONS_BY_MODE.other, LISTS_BY_MODE.other),
+  self: buildSteps(SECTIONS_BY_MODE.self, LISTS_BY_MODE.self)
+};
+const CHAPTERS_BY_MODE = {
+  other: buildChapters(STEPS_BY_MODE.other, SECTIONS_BY_MODE.other),
+  self: buildChapters(STEPS_BY_MODE.self, SECTIONS_BY_MODE.self)
+};
+const STEPS = STEPS_BY_MODE.other;
+const WHO_INDEX = STEPS.findIndex((step) => step.kind === 'who');
+const BASICS_INDEX = STEPS.findIndex((step) => step.id === 'basics-1');
 const INVALID_BACKUP_MESSAGE =
   'This file is not a valid backup. Pick the .json file you exported earlier.';
 const THEME_COLORS = { dark: '#12161b', light: '#ffffff' };
@@ -202,6 +239,7 @@ export default {
     WizardNav,
     StepCard,
     WelcomePanel,
+    WhoPanel,
     ReviewPanel,
     ChapterMenu,
     SettingsMenu,
@@ -214,13 +252,14 @@ export default {
     const storage = getBrowserStorage();
     const state = loadState(storage, SECTIONS, LISTS);
     const prefs = loadPrefs(storage);
+    const requested = resolveInitialStepIndex(prefs);
+    const gated = !isChosenMode(state.mode) && requested > WHO_INDEX;
 
     return {
       state,
-      sections: SECTIONS,
-      steps: STEPS,
       examples: FILE_EXAMPLES,
-      stepIndex: resolveInitialStepIndex(prefs),
+      stepIndex: gated ? WHO_INDEX : requested,
+      pendingStepIndex: gated ? requested : null,
       status: 'saved',
       menuOpen: false,
       settingsOpen: false,
@@ -229,17 +268,34 @@ export default {
       skipUnloadSave: false,
       textScale: initialTextScale(prefs),
       theme: initialTheme(prefs),
-      timer: null,
-      progress: computeProgress(SECTIONS, LISTS, state)
+      timer: null
     };
   },
 
   computed: {
+    modeKey() {
+      return effectiveMode(this.state.mode);
+    },
+    steps() {
+      return STEPS_BY_MODE[this.modeKey];
+    },
+    sections() {
+      return SECTIONS_BY_MODE[this.modeKey];
+    },
+    lists() {
+      return LISTS_BY_MODE[this.modeKey];
+    },
+    chapters() {
+      return CHAPTERS_BY_MODE[this.modeKey];
+    },
     step() {
       return this.steps[this.stepIndex] || this.steps[0];
     },
     summary() {
-      return buildSummary(this.state.form, this.state.lists);
+      return buildSummary(this.state.form, this.state.lists, { mode: this.modeKey });
+    },
+    progress() {
+      return computeProgress(this.sections, this.lists, this.state);
     },
     percent() {
       return this.progress.percent;
@@ -248,7 +304,7 @@ export default {
       return this.progress.done;
     },
     chapterLabel() {
-      if (this.step.kind === 'welcome') return 'Start';
+      if (this.step.kind === 'welcome' || this.step.kind === 'who') return 'Start';
       if (this.step.kind === 'review') return 'Finish';
       return `Chapter ${this.step.chapter} of ${this.sections.length}`;
     },
@@ -265,12 +321,15 @@ export default {
       return this.textScale < MAX_TEXT_SCALE;
     },
     contentMap() {
-      return buildContentMap(CHAPTERS, SECTIONS, LISTS, this.state);
+      return buildContentMap(this.chapters, this.sections, this.lists, this.state);
     },
     currentChapterId() {
-      if (this.step.kind === 'welcome') return 'welcome';
+      if (this.step.kind === 'welcome' || this.step.kind === 'who') return 'welcome';
       if (this.step.kind === 'review') return 'finish';
       return this.step.sectionId || '';
+    },
+    nextDisabled() {
+      return this.step.kind === 'who' && !isChosenMode(this.state.mode);
     },
     printAll() {
       return this.state.printAll;
@@ -281,7 +340,6 @@ export default {
     state: {
       deep: true,
       handler() {
-        this.progress = computeProgress(SECTIONS, LISTS, this.state);
         this.queueSave();
       }
     },
@@ -323,7 +381,7 @@ export default {
   methods: {
     onHashChange() {
       const index = findStepIndexByHash(window.location.hash, this.steps);
-      if (index >= 0 && index !== this.stepIndex) this.stepIndex = index;
+      if (index >= 0) this.goTo(index);
     },
 
     onKeydown(event) {
@@ -352,7 +410,14 @@ export default {
     },
 
     goTo(index) {
-      this.stepIndex = Math.max(0, Math.min(this.steps.length - 1, index));
+      let target = Math.max(0, Math.min(this.steps.length - 1, index));
+      if (!isChosenMode(this.state.mode) && target > WHO_INDEX) {
+        this.pendingStepIndex = target;
+        target = WHO_INDEX;
+      } else {
+        this.pendingStepIndex = null;
+      }
+      this.stepIndex = target;
     },
 
     goNext() {
@@ -360,11 +425,26 @@ export default {
         this.printNow();
         return;
       }
+      if (this.step.kind === 'who') {
+        if (!isChosenMode(this.state.mode)) return;
+        const pending = this.pendingStepIndex;
+        this.goTo(pending === null ? this.stepIndex + 1 : pending);
+        return;
+      }
       this.goTo(this.stepIndex + 1);
     },
 
     goBack() {
       this.goTo(this.stepIndex - 1);
+    },
+
+    setMode(mode) {
+      if (!isChosenMode(mode)) return;
+      this.state.mode = mode;
+    },
+
+    openWhoStep() {
+      this.goTo(WHO_INDEX);
     },
 
     jumpTo(index) {
@@ -538,6 +618,7 @@ export default {
         }
         const data = parseBackup(await file.text());
         this.replaceState(normalizeState(data, SECTIONS, LISTS));
+        this.goTo(this.stepIndex);
       } catch (error) {
         window.alert(INVALID_BACKUP_MESSAGE);
       } finally {
@@ -578,6 +659,7 @@ export default {
       this.replaceState(
         normalizeState(
           {
+            mode: isChosenMode(example.mode) ? example.mode : 'other',
             form: data.form,
             lists: data.lists,
             custom: data.custom,
@@ -587,7 +669,7 @@ export default {
           LISTS
         )
       );
-      this.goTo(1);
+      this.goTo(BASICS_INDEX);
     },
 
     resetFile() {

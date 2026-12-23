@@ -42,6 +42,12 @@ test.describe('wizard', () => {
     await openApp(page);
     await page.locator('.wiz-nav .btn.primary').click();
 
+    await expect(page.locator('.wiz-card h1')).toHaveText('Who are these details for?');
+    await expect(page.locator('.wiz-nav .btn.primary')).toBeDisabled();
+    await page.getByRole('radio', { name: /^Someone else/ }).check();
+    await expect(page.locator('.wiz-nav .btn.primary')).toBeEnabled();
+    await page.locator('.wiz-nav .btn.primary').click();
+
     await expect(page.locator('.wiz-card h1')).toHaveText('Person 1');
     await expect(page.locator('.wiz-nav .wiz-chapter > span')).toHaveText('Chapter 1 of 19');
     await expect(page.locator('.wiz-page')).toHaveCount(0);
@@ -68,7 +74,7 @@ test.describe('wizard', () => {
   });
 
   test('opens the contents menu and jumps to a chapter', async ({ page }) => {
-    await openApp(page);
+    await openApp(page, '#step=welcome');
 
     await page.getByRole('button', { name: 'Contents' }).click();
     await expect(page.locator('.menu-panel')).toBeVisible();
@@ -129,7 +135,7 @@ test.describe('wizard', () => {
   });
 
   test('follows the hash when it changes', async ({ page }) => {
-    await openApp(page);
+    await openApp(page, '#step=welcome');
     await page.evaluate(() => {
       window.location.hash = '#step=list-identity-1';
     });

@@ -164,6 +164,25 @@ describe('field schema', () => {
     }
   });
 
+  it('keeps self variants to known text properties', () => {
+    const allowed = new Set(['label', 'ph', 'hint', 'info', 'hidden']);
+    for (const field of allFields(SECTIONS)) {
+      if (!field.self) continue;
+      for (const key of Object.keys(field.self)) {
+        expect(allowed.has(key), `${field.k}.self.${key}`).toBe(true);
+      }
+      if ('hidden' in field.self) expect(typeof field.self.hidden, field.k).toBe('boolean');
+    }
+    for (const [listKey, def] of Object.entries(LISTS)) {
+      for (const column of def.columns) {
+        if (!column.self) continue;
+        for (const key of Object.keys(column.self)) {
+          expect(allowed.has(key), `${listKey}.${column.k}.self.${key}`).toBe(true);
+        }
+      }
+    }
+  });
+
   it('keeps the variability hooks in place', () => {
     const keys = allFields(SECTIONS).map((field) => field.k);
     expect(keys).toContain('other_health');

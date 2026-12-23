@@ -16,6 +16,7 @@ const CHAPTERS = buildChapters(STEPS, SECTIONS);
 function exampleState(example) {
   return normalizeState(
     {
+      mode: example.mode,
       form: example.data.form,
       lists: example.data.lists,
       custom: example.data.custom
@@ -37,6 +38,19 @@ describe('example library', () => {
       expect(example.title, example.id).toBeTruthy();
       expect(example.description, example.id).toBeTruthy();
     }
+  });
+
+  it('gives every filled example a mode', () => {
+    for (const example of FILE_EXAMPLES) {
+      if (example.reset) {
+        expect(example.mode).toBeUndefined();
+        continue;
+      }
+      expect(['self', 'other'], example.id).toContain(example.mode);
+    }
+    const selfExample = FILE_EXAMPLES.find((example) => example.id === 'single-parent');
+    expect(selfExample.mode).toBe('self');
+    expect(exampleState(selfExample).mode).toBe('self');
   });
 
   it('uses only valid schema keys in every example', () => {
@@ -69,7 +83,7 @@ describe('example library', () => {
       if (example.reset) continue;
       const state = exampleState(example);
       expect(Object.keys(example.data.form || {}).length, example.id).toBeGreaterThan(10);
-      const summary = buildSummary(state.form, state.lists);
+      const summary = buildSummary(state.form, state.lists, { mode: state.mode });
       expect(summary.title, example.id).not.toBe('Emergency information');
       expect(titles.has(summary.title), example.id).toBe(false);
       titles.add(summary.title);

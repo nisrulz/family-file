@@ -55,8 +55,12 @@ test.describe('security and robustness', () => {
         throw new DOMException('QuotaExceededError');
       };
     });
-    await openApp(page, '#step=basics-1');
+    await openApp(page);
 
+    await page.locator('.wiz-nav .btn.primary').click();
+    await expect(page.locator('#step-who')).toBeVisible();
+    await page.getByRole('radio', { name: /^Someone else/ }).check();
+    await page.locator('.wiz-nav .btn.primary').click();
     await page.locator('#field-father_name').fill('Asha');
 
     const alert = page.locator('.storage-error');

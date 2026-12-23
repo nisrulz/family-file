@@ -1,7 +1,7 @@
 /** Health, emergency contacts and the home. */
 
-function personHealthPane(title, keyPrefix, examples) {
-  return {
+function personHealthPane(title, keyPrefix, examples, paneSelf) {
+  const pane = {
     title,
     fields: [
       {
@@ -18,6 +18,8 @@ function personHealthPane(title, keyPrefix, examples) {
       }
     ]
   };
+  if (paneSelf) pane.self = paneSelf;
+  return pane;
 }
 
 export const medical = {
@@ -28,14 +30,24 @@ export const medical = {
     {
       kind: 'panes',
       panes: [
-        personHealthPane('Person 1', 'father', {
-          conditions: 'Type 2 diabetes since 2009, high blood pressure, cataract surgery 2018',
-          allergies: 'Penicillin, sulfa drugs, dust'
-        }),
-        personHealthPane('Person 2', 'mother', {
-          conditions: 'Knee osteoarthritis, hypothyroidism',
-          allergies: 'Aspirin, iodine'
-        })
+        personHealthPane(
+          'Person 1',
+          'father',
+          {
+            conditions: 'Type 2 diabetes since 2009, high blood pressure, cataract surgery 2018',
+            allergies: 'Penicillin, sulfa drugs, dust'
+          },
+          { title: 'You' }
+        ),
+        personHealthPane(
+          'Person 2',
+          'mother',
+          {
+            conditions: 'Knee osteoarthritis, hypothyroidism',
+            allergies: 'Aspirin, iodine'
+          },
+          { title: 'Person 2 (optional)' }
+        )
       ]
     },
     {
@@ -98,7 +110,12 @@ export const medical = {
           ph: '₹15,00,000',
           info: 'The most the policy pays in one year.'
         },
-        { k: 'covered', label: 'Members covered', ph: 'Person 1 and Person 2, age 60 to 80' },
+        {
+          k: 'covered',
+          label: 'Members covered',
+          ph: 'Person 1 and Person 2, age 60 to 80',
+          self: { ph: 'You and Person 2, age 60 to 80' }
+        },
         {
           k: 'tpa_name',
           label: 'TPA',
@@ -136,7 +153,8 @@ export const medical = {
           label: 'Advance directive or DNR wish',
           type: 'textarea',
           ph: 'What they want if recovery is not likely, and who knows this wish',
-          info: 'A written wish about treatment. Hospitals may not be legally bound, but families follow it.'
+          info: 'A written wish about treatment. Hospitals may not be legally bound, but families follow it.',
+          self: { ph: 'What you want if recovery is not likely, and who knows this wish' }
         },
         {
           k: 'medical_notes',
@@ -160,6 +178,9 @@ export const contacts = {
   id: 'contacts',
   title: 'Emergency contacts',
   lead: 'Print this page and keep it near the phone. Fill the local numbers for their city.',
+  self: {
+    lead: 'Print this page and keep it near the phone. Fill the local numbers for your city.'
+  },
   blocks: [
     {
       kind: 'grid',
@@ -203,8 +224,18 @@ export const contacts = {
       cols: 2,
       fields: [
         { k: 'spare_key', label: 'Who has a spare key?', ph: 'Name and phone' },
-        { k: 'nearby', label: 'Who can reach them within 30 minutes?', ph: 'Name and phone' },
-        { k: 'daily_check', label: 'Who checks on them daily?', ph: 'Name and time' },
+        {
+          k: 'nearby',
+          label: 'Who can reach them within 30 minutes?',
+          ph: 'Name and phone',
+          self: { label: 'Who can reach you within 30 minutes?' }
+        },
+        {
+          k: 'daily_check',
+          label: 'Who checks on them daily?',
+          ph: 'Name and time',
+          self: { label: 'Who checks on you daily?' }
+        },
         { k: 'bank_help', label: 'Who helps with bank work?', ph: 'Relative, CA or neighbour' }
       ]
     },

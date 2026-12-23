@@ -29,7 +29,9 @@ Run `make test` before you finish.
 - Browser tests use port `4174` by default and bypass Vite's per-project
   preview lock. Set `TEST_PORT` to change the port. This keeps `make serve` and
   `make dev` on port `4173` undisturbed.
-- `tests/e2e/fixtures.js` holds `openApp` and `startWizard`.
+- `tests/e2e/fixtures.js` holds `openApp`, `startWizard` and `openSelfMode`.
+  `openApp(page, hash)` seeds the other-person mode for direct step links.
+  Use `openApp(page)` or `#step=who` to test the who question.
 - Use `#step=<id>` links to go straight to a page. Do not click through many
   screens.
 - The print sheet and the wizard both render the same fields. Use `#field-...`

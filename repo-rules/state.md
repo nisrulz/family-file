@@ -9,6 +9,7 @@ Read this before you change the state shape, the save keys or the backup file.
 ```js
 {
   version: 2,
+  mode:    '' | 'other' | 'self',
   form:   { fieldKey: 'text', ... },
   lists:  { listKey: [ { columnKey: 'text' }, ... ] },
   custom: { sectionId: [ { label, value }, ... ] },
@@ -17,6 +18,13 @@ Read this before you change the state shape, the save keys or the backup file.
 ```
 
 - The save key is `family-file-v2`.
+- `mode` is part of the answers, not a preference. It travels in backups.
+  - `''` means the who question is not answered yet. A fresh file starts here.
+  - `'self'` means the file is about the person filling it.
+  - `'other'` means it is for someone else and uses the they/them voice.
+- Saved files and backups without `mode` load as `'other'`. The copy they had
+  was written for someone filling for a parent or relative.
+- Reset, Delete and the blank example return to `''`.
 - The old one-file app used `parent-emergency-log-v1`. `loadState` migrates it.
   Keep that key: it names data the old app wrote, not data this app writes.
 - Unknown form keys and list columns are kept on purpose, so schema changes do
@@ -53,3 +61,5 @@ also stops adding rows at the list and custom row caps.
   preferences.
 - A saved form does not gain new fields. New keys start empty. That is expected.
 - `printAll` lives in the state, not in preferences, so it travels with a backup.
+- Switching mode keeps every answer. Hidden fields in self mode keep their
+  values and show again when the mode changes back.

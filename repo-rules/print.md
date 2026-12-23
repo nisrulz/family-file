@@ -16,6 +16,9 @@ Read this before you change `assets/css/print.css` or the print markup.
 - Both the wizard and the print sheet render the same fields. `FieldControl`
   adds an id prefix (`print-` in the print sheet) to keep ids unique. Do not
   remove it.
+- Print renders the sections and lists for the saved mode. Fields hidden in
+  self mode (`first_relation`, `prepared_by`) do not print. On page 1, self
+  mode prints the person's own name after "Prepared by".
 
 ## Check
 

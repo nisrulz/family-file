@@ -98,6 +98,11 @@
   mask-image: url("../icons/users.svg");
 }
 
+.icon-user {
+  -webkit-mask-image: url("../icons/user.svg");
+  mask-image: url("../icons/user.svg");
+}
+
 .icon-wallet {
   -webkit-mask-image: url("../icons/wallet.svg");
   mask-image: url("../icons/wallet.svg");

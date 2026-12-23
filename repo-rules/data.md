@@ -55,6 +55,13 @@ and the yearly checklist are fill-in forms, so they print with blank lines.
 - Optional: `type` (`text`, `tel`, `email`, `date`, `select`, `textarea`),
   `options` for selects, `span` for width in a grid, `inputmode`, and `hint` for
   a small line under the control.
+- Optional `self`: an object of overrides for self mode. The base strings keep
+  the other-person voice. Allowed field keys: `label`, `ph`, `hint`, `info` and
+  `hidden: true`. Hidden fields stay in the schema for the other voice. Never
+  change a key per mode.
+- Sections, panes, notes, list definitions and list columns take the same
+  optional `self` override for their own text (`lead`, `title`, `text`, `add`,
+  `label`, `ph`, `info`). See `src/lib/copy.js`. Do not write two schemas.
 
 Run `make test-unit`. The schema test fails when a key or a hint is missing.
 
@@ -77,6 +84,7 @@ one entry if it should use the highlighted button style.
 ## Language and keys
 
 - The UI says "Person 1" and "Person 2", never "father" and "mother".
+  In self mode, Person 1 shows as "You".
 - `father_*` and `mother_*` are legacy keys kept for saved data. They mean
   Person 1 and Person 2. Do not rename them without a migration.
 - Relationship fields (`first_relation`, `second_relation`) carry the meaning.

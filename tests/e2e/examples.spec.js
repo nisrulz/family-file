@@ -55,6 +55,9 @@ test.describe('example library', () => {
 
     await page.goto('/index.html#step=basics-1');
     await page.waitForSelector('#app[data-ready="1"]');
+    await expect(page.locator('#step-who')).toBeVisible();
+    await page.getByRole('radio', { name: /^Someone else/ }).check();
+    await page.locator('.wiz-nav .btn.primary').click();
     await expect(page.locator('#field-father_name')).toHaveValue('');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     const scale = await page.evaluate(() =>

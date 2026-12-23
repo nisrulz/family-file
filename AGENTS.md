@@ -13,6 +13,8 @@ The byline is *Everything your family needs to know, in one place.*
 
 The UI is a wizard with one short topic per screen, large text and large
 buttons. It uses a dark-by-default quiet studio theme and a real light theme.
+After the start page, it asks who the details are for. It then uses "you"
+questions for your own details, or "they" questions for someone else.
 
 ## Stack
 
@@ -53,7 +55,7 @@ src/data/sections/*.js     Chapter content, in chapter order (19 sections).
 src/data/lists.js          Repeatable table definitions (16 lists).
 src/data/sample.js         Default example data.
 src/data/examples.js       Example library entries and blank reset.
-src/lib/                   schema, storage, prefs, progress, overview, summary, wizard.
+src/lib/                   schema, copy, storage, prefs, progress, overview, summary, wizard.
 assets/css/                base, icons, components, wizard, print.
 assets/icons/*.svg         Line icons, used as CSS masks.
 docs/                      Architecture, content map and research notes.
@@ -80,6 +82,7 @@ LICENSE                    Apache License 2.0.
 
 - Do not put passwords, PINs, CVVs or OTPs in the schema, sample or tests.
 - The UI says "Person 1" and "Person 2", never "father" and "mother".
+  In self mode, Person 1 shows as "You".
 - Keep every escape hatch: the `people` list, the `other_*` text areas, the
   `custom` rows and the `extra` list.
 - Buttons are only as wide as their label. The page fills the window, but no

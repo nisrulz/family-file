@@ -74,6 +74,9 @@ a new colour.
   events.
 - Shared markup lives in `BlocksRenderer.vue`, not in two places.
 - `FieldControl.vue` owns label, hint and tooltip. Do not repeat that markup.
+- `WhoPanel.vue` owns the question after the start page. It uses two radio
+  cards (`Myself`, `Someone else`) and the primary button stays disabled until
+  one is chosen. Selected cards use `--accent` and `--accent-soft`.
 - `BrandMark.vue` owns the tinted logo mask from `img/logo.svg` and the project
   name. The logo has a transparent background and uses `--accent`. Reuse it
   instead of repeating logo and name markup. Keep save status out of it. Hide

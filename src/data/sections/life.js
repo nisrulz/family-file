@@ -13,7 +13,8 @@ export const digital = {
         {
           k: 'father_sim',
           label: 'Person 1 mobile and operator',
-          ph: '+91 00000 00001, Airtel'
+          ph: '+91 00000 00001, Airtel',
+          self: { label: 'Your mobile and operator' }
         },
         {
           k: 'mother_sim',
@@ -91,7 +92,8 @@ export const routine = {
         {
           k: 'senses',
           label: 'Spectacles, hearing aid, dentures',
-          ph: 'Where they are kept'
+          ph: 'Where they are kept',
+          self: { ph: 'Where you keep them' }
         },
         {
           k: 'nurse',
@@ -111,12 +113,14 @@ export const routine = {
         {
           k: 'comfort',
           label: 'What comforts them',
-          ph: 'Music, TV serial, calls with grandchildren'
+          ph: 'Music, TV serial, calls with grandchildren',
+          self: { label: 'What comforts you' }
         },
         {
           k: 'upsets',
           label: 'What upsets them',
-          ph: 'Loud noise, strangers, late meals'
+          ph: 'Loud noise, strangers, late meals',
+          self: { label: 'What upsets you' }
         },
         {
           k: 'care_notes',
@@ -166,14 +170,16 @@ export const wishes = {
           label: 'Messages for the family',
           type: 'textarea',
           ph: 'In their own words',
-          span: 2
+          span: 2,
+          self: { ph: 'In your own words' }
         },
         { k: 'belongings', label: 'Belongings to give', type: 'textarea', ph: 'What, to whom' },
         {
           k: 'do_not',
           label: 'Do not do',
           type: 'textarea',
-          ph: 'Anything they clearly do not want'
+          ph: 'Anything they clearly do not want',
+          self: { ph: 'Anything you clearly do not want' }
         },
         { k: 'dependants', label: 'Pets and dependants', type: 'textarea', ph: 'Who takes care' },
         {
@@ -211,7 +217,8 @@ export const abroad = {
           label: 'Relationship to them',
           type: 'select',
           ph: 'Select relationship',
-          options: ['Son', 'Daughter', 'Spouse', 'Sibling', 'Friend', 'Other']
+          options: ['Son', 'Daughter', 'Spouse', 'Sibling', 'Friend', 'Other'],
+          self: { label: 'Relationship to you' }
         },
         { k: 'child_city', label: 'City and country', ph: 'London, UK' },
         {
@@ -304,8 +311,18 @@ export const locations = {
         { k: 'jewel_at', label: 'Jewellery', ph: 'SBI locker' },
         { k: 'keys_at', label: 'Spare keys', ph: 'With Vikram, Pune' },
         { k: 'cash_at', label: 'Cash at home', ph: 'Bedroom almirah, top drawer' },
-        { k: 'know1', label: 'Person 1 who knows this file', ph: 'Vikram, +91 00000 00004' },
-        { k: 'know2', label: 'Person 2 who knows this file', ph: 'Dr. Mehta, +91 00000 00005' },
+        {
+          k: 'know1',
+          label: 'Person 1 who knows this file',
+          ph: 'Vikram, +91 00000 00004',
+          self: { label: 'Someone who knows this file' }
+        },
+        {
+          k: 'know2',
+          label: 'Person 2 who knows this file',
+          ph: 'Dr. Mehta, +91 00000 00005',
+          self: { label: 'Another person who knows this file' }
+        },
         { k: 'review_date', label: 'Next review date', type: 'date', ph: 'Next review' }
       ]
     },

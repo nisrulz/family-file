@@ -15,12 +15,19 @@ test.describe('keyboard and accessibility', () => {
     await openApp(page);
 
     await page.keyboard.press('Control+Enter');
-    await expect(page.locator('.wiz-card h1')).toHaveText('Person 1');
+    await expect(page.locator('.wiz-card h1')).toHaveText('Who are these details for?');
+    await expect(page.locator('.wiz-nav .btn.primary')).toBeDisabled();
 
     await page.keyboard.press('Alt+B');
     await expect(page.locator('.wiz-card h1')).toHaveText('Family File');
 
     await page.keyboard.press('Alt+N');
+    await expect(page.locator('.wiz-card h1')).toHaveText('Who are these details for?');
+    await page.keyboard.press('Alt+N');
+    await expect(page.locator('.wiz-card h1')).toHaveText('Who are these details for?');
+
+    await page.getByRole('radio', { name: /^Someone else/ }).check();
+    await page.locator('.wiz-nav .btn.primary').click();
     await expect(page.locator('.wiz-card h1')).toHaveText('Person 1');
 
     await page.keyboard.press('Alt+C');

@@ -80,12 +80,8 @@ export default {
     sectionId: { type: String, required: true },
     slice: { type: Object, default: null },
     showListTitles: { type: Boolean, default: true },
-    idPrefix: { type: String, default: '' }
-  },
-  computed: {
-    lists() {
-      return LISTS;
-    }
+    idPrefix: { type: String, default: '' },
+    lists: { type: Object, default: () => LISTS }
   },
   methods: {
     noteIcon: noteIconName

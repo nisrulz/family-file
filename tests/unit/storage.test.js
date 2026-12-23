@@ -41,10 +41,27 @@ beforeEach(() => {
 describe('state', () => {
   it('starts empty, with seeded checklists', () => {
     const state = createEmptyState(SECTIONS, LISTS);
+    expect(state.mode).toBe('');
     expect(state.form.father_name).toBe('');
     expect(state.lists.identity.length).toBe(LISTS.identity.seed.length);
     expect(state.lists.review[0].done).toBe(false);
     expect(state.custom.basics).toEqual([]);
+  });
+
+  it('saves the chosen mode and defaults old data to someone else', () => {
+    const state = createEmptyState(SECTIONS, LISTS);
+    state.mode = 'self';
+    expect(saveState(storage, state)).toBe(true);
+    expect(loadState(storage, SECTIONS, LISTS).mode).toBe('self');
+
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ version: 2, form: { father_name: 'Ramesh' } })
+    );
+    expect(loadState(storage, SECTIONS, LISTS).mode).toBe('other');
+
+    expect(normalizeState({ mode: '', form: {} }, SECTIONS, LISTS).mode).toBe('');
+    expect(normalizeState({ mode: 'neighbour', form: {} }, SECTIONS, LISTS).mode).toBe('');
   });
 
   it('saves and loads a round trip', () => {
@@ -183,11 +200,18 @@ describe('state', () => {
 describe('backup files', () => {
   it('serialises and parses', () => {
     const state = createEmptyState(SECTIONS, LISTS);
+    state.mode = 'self';
     state.form.mother_name = 'Sushila';
     const text = serializeBackup(state, new Date('2026-12-09T10:00:00Z'));
     const data = parseBackup(text);
     expect(data.savedAt).toContain('2026-12-09');
+    expect(data.mode).toBe('self');
     expect(data.form.mother_name).toBe('Sushila');
+  });
+
+  it('treats an old backup without a mode as someone else', () => {
+    const data = parseBackup(JSON.stringify({ version: 2, form: { father_name: 'Ramesh' } }));
+    expect(normalizeState(data, SECTIONS, LISTS).mode).toBe('other');
   });
 
   it('rejects a file that is not a backup', () => {

@@ -23,6 +23,7 @@
     <button
       class="btn big primary"
       type="button"
+      :disabled="nextDisabled"
       :aria-label="nextLabel"
       aria-keyshortcuts="Alt+N Control+Enter Meta+Enter"
       @click="$emit('next')"
@@ -44,12 +45,14 @@ export default {
     canBack: { type: Boolean, default: true },
     chapterLabel: { type: String, default: '' },
     percent: { type: Number, default: 0 },
-    status: { type: String, default: 'saved' }
+    status: { type: String, default: 'saved' },
+    nextDisabled: { type: Boolean, default: false }
   },
   emits: ['back', 'next'],
   computed: {
     nextLabel() {
       if (this.mode === 'welcome') return 'Start';
+      if (this.mode === 'who') return 'Continue';
       if (this.mode === 'review') return 'Print / Save PDF';
       return 'Next';
     },

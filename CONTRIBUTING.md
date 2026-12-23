@@ -39,8 +39,8 @@ make check       # all tests before you publish
 
 The browser tests build the site and serve `dist/` on port 4174 by default.
 They keep clear of a `make serve` process on port 4173 and do not need the
-network. They check desktop (1440px) and mobile (390px) layouts and all 57
-wizard steps.
+network. They check desktop (1440px) and mobile (390px) layouts and all 58
+wizard steps in both modes.
 
 Run `make test` before you finish a change.
 
@@ -66,13 +66,15 @@ src/components/       One job per .vue component
   SettingsMenu.vue    Backups, print options, shortcuts, delete
   ExampleLibrary.vue  Example file picker and blank reset
   WelcomePanel.vue    Start screen
+  WhoPanel.vue        Who the details are for
   ReviewPanel.vue     Finish screen
   SectionCard.vue     Full section for the print sheet
 src/data/sections/    Form content in chapter order (19 sections)
 src/data/lists.js     Repeatable table definitions (16 lists)
 src/data/sample.js    Default example data
 src/data/examples.js  Example library entries
-src/lib/wizard.js     Turns sections into 57 short wizard pages
+src/lib/copy.js       Self and other-person copy and hidden fields
+src/lib/wizard.js     Turns sections into 58 short wizard pages
 src/lib/prefs.js      Versioned theme, text size and last step
 src/lib/storage.js    State normalization, save/load, backups, limits
 src/lib/overview.js   Content map progress and readiness milestones
@@ -100,7 +102,7 @@ repo-rules/           Detailed rules for maintainers and agents
 
 | Key | Contents |
 | --- | --- |
-| `family-file-v2` | Versioned answers: form fields, lists, custom rows and print setting. |
+| `family-file-v2` | Versioned answers: mode, form fields, lists, custom rows and print setting. |
 | `family-file-prefs` | Versioned UI preferences: theme, text scale and last step. |
 | `parent-emergency-log-v1` | Legacy key read once to migrate older data. |
 

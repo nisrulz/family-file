@@ -17,6 +17,7 @@ export const FILE_EXAMPLES = [
     id: 'delhi-london',
     title: 'Parents in Delhi, son in London',
     description: 'Two parents, a son abroad, medicines, bank details, property and wishes.',
+    mode: 'other',
     primary: true,
     data: {
       form: SAMPLE_FORM,
@@ -28,6 +29,7 @@ export const FILE_EXAMPLES = [
     id: 'home-care',
     title: 'Elder care at home',
     description: 'A parent living alone with a home nurse, daily routine and medical wishes.',
+    mode: 'other',
     data: {
       form: {
         first_relation: 'Mother',
@@ -121,6 +123,7 @@ export const FILE_EXAMPLES = [
     id: 'single-parent',
     title: 'Single parent with a guardian plan',
     description: 'A parent and child, with a guardian named for school and digital accounts.',
+    mode: 'self',
     data: {
       form: {
         first_relation: 'Self',
@@ -185,6 +188,7 @@ export const FILE_EXAMPLES = [
     id: 'couple-abroad',
     title: 'Couple in Hyderabad, daughter in Dubai',
     description: 'Two parents in India and their main contact abroad.',
+    mode: 'other',
     data: {
       form: {
         first_relation: 'Father',

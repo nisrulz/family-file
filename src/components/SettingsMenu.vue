@@ -53,6 +53,36 @@
         <p>Shortcuts pause while you type in a field.</p>
       </section>
 
+      <section class="settings-group settings-wide">
+        <h3><span class="icon icon-users" aria-hidden="true"></span> Who this file is for</h3>
+        <p>
+          Choose Myself for your own details, or Someone else for a parent or relative.
+          The questions change. Your answers stay.
+        </p>
+        <div class="mode-options" role="radiogroup" aria-label="Who this file is for">
+          <label class="menu-check">
+            <input
+              type="radio"
+              name="settings-mode"
+              value="self"
+              :checked="mode === 'self'"
+              @change="$emit('change-mode', 'self')"
+            />
+            Myself
+          </label>
+          <label class="menu-check">
+            <input
+              type="radio"
+              name="settings-mode"
+              value="other"
+              :checked="mode === 'other'"
+              @change="$emit('change-mode', 'other')"
+            />
+            Someone else
+          </label>
+        </div>
+      </section>
+
       <p class="menu-small">Your answers stay in this browser. Nothing is uploaded.</p>
     </div>
   </div>
@@ -65,8 +95,9 @@ export default {
   name: 'SettingsMenu',
   props: {
     open: { type: Boolean, default: false },
-    printAll: { type: Boolean, default: false }
+    printAll: { type: Boolean, default: false },
+    mode: { type: String, default: '' }
   },
-  emits: ['close', 'export', 'import', 'examples', 'clear', 'print', 'toggle-print-all'],
+  emits: ['close', 'export', 'import', 'examples', 'clear', 'print', 'toggle-print-all', 'change-mode']
 };
 </script>

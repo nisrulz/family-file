@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SECTIONS } from '../../src/data/sections/index.js';
 import { LISTS } from '../../src/data/lists.js';
 import { allFields, sectionFields } from '../../src/lib/schema.js';
+import { localizeLists, localizeSections } from '../../src/lib/copy.js';
 import { buildChapters, buildSteps } from '../../src/lib/wizard.js';
 
 const steps = buildSteps(SECTIONS, LISTS);
@@ -24,6 +25,7 @@ function stepRows(step) {
 describe('wizard steps', () => {
   it('starts with a welcome page and ends with the review', () => {
     expect(steps[0].kind).toBe('welcome');
+    expect(steps[1]).toMatchObject({ kind: 'who', id: 'who', chapterTitle: 'Start' });
     expect(steps[steps.length - 1].kind).toBe('review');
     expect(steps.length).toBeGreaterThan(20);
   });
@@ -116,6 +118,23 @@ describe('wizard steps', () => {
     expect(keys).toContain('father_name');
     expect(keys).toContain('mother_name');
     expect(keys).toContain('first_relation');
+  });
+
+  it('keeps the same step ids and drops hidden fields in self mode', () => {
+    const selfSections = localizeSections(SECTIONS, 'self');
+    const selfSteps = buildSteps(selfSections, localizeLists(LISTS, 'self'));
+    expect(selfSteps.map((step) => step.id)).toEqual(steps.map((step) => step.id));
+
+    const selfForm = selfSteps.filter((step) => step.kind === 'form');
+    const keys = selfForm.flatMap((step) => sectionFields(step).map((field) => field.k));
+    expect(keys).not.toContain('first_relation');
+    expect(keys).not.toContain('prepared_by');
+    const expected = allFields(selfSections).map((field) => field.k);
+    expect(keys.slice().sort()).toEqual(expected.slice().sort());
+
+    const firstBasics = selfForm.find((step) => step.id === 'basics-1');
+    expect(firstBasics.title).toBe('You');
+    expect(firstBasics.lead).toContain('Fill your own details');
   });
 });
 

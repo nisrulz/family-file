@@ -55,4 +55,19 @@ describe('summary page', () => {
     const summary = buildSummary({}, { contacts: [] }, { today: TODAY });
     expect(summary.fineprint).toMatch(/passwords/i);
   });
+
+  it('uses the person own name in self mode', () => {
+    const form = { ...SAMPLE_FORM, father_name: 'Asha Rao', prepared_by: 'Different Person' };
+    const summary = buildSummary(form, SAMPLE_LISTS, { today: TODAY, mode: 'self' });
+    const meta = textOf(summary.meta);
+    expect(meta).toContain('Asha Rao');
+    expect(meta).not.toContain('Different Person');
+  });
+
+  it('falls back to You for the first person in self mode', () => {
+    const summary = buildSummary({}, { contacts: [] }, { today: TODAY, mode: 'self' });
+    const titles = summary.blocks.map((block) => block.title);
+    expect(titles).toContain('You');
+    expect(titles).toContain('Person 2');
+  });
 });

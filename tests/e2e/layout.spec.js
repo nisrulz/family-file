@@ -1,4 +1,4 @@
-import { expect, openApp, test } from './fixtures.js';
+import { expect, openApp, openSelfMode, test } from './fixtures.js';
 import { SECTIONS } from '../../src/data/sections/index.js';
 import { LISTS } from '../../src/data/lists.js';
 import { buildSteps } from '../../src/lib/wizard.js';
@@ -35,6 +35,18 @@ async function expectFits(page) {
   expect(metrics.cardBottom).toBeLessThanOrEqual(1);
   expect(metrics.bodyX).toBeLessThanOrEqual(1);
 }
+
+async function expectEveryStepFits(page) {
+  for (const id of STEP_IDS) {
+    await page.evaluate((hash) => {
+      window.location.hash = hash;
+    }, '#step=' + id);
+    await page.waitForSelector('#step-' + id);
+    await expectFits(page);
+  }
+}
+
+
 
 test.describe('layout', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
@@ -111,15 +123,13 @@ test.describe('layout', () => {
   });
 
   test('fits every wizard page in the window', async ({ page }) => {
-    await openApp(page);
+    await openApp(page, '#step=welcome');
+    await expectEveryStepFits(page);
+  });
 
-    for (const id of STEP_IDS) {
-      await page.evaluate((hash) => {
-        window.location.hash = hash;
-      }, '#step=' + id);
-      await page.waitForSelector('#step-' + id);
-      await expectFits(page);
-    }
+  test('fits every self-mode wizard page in the window', async ({ page }) => {
+    await openSelfMode(page);
+    await expectEveryStepFits(page);
   });
 
   test('aligns print sheet controls in a grid row', async ({ page }) => {
@@ -134,14 +144,12 @@ test.describe('layout on a small screen', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('fits every wizard page in the window', async ({ page }) => {
-    await openApp(page);
+    await openApp(page, '#step=welcome');
+    await expectEveryStepFits(page);
+  });
 
-    for (const id of STEP_IDS) {
-      await page.evaluate((hash) => {
-        window.location.hash = hash;
-      }, '#step=' + id);
-      await page.waitForSelector('#step-' + id);
-      await expectFits(page);
-    }
+  test('fits every self-mode wizard page in the window', async ({ page }) => {
+    await openSelfMode(page);
+    await expectEveryStepFits(page);
   });
 });

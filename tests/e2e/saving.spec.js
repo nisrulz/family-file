@@ -97,9 +97,13 @@ test.describe('saving and backups', () => {
     await page.getByRole('button', { name: 'Delete all data' }).click();
     await reloaded;
 
-    await expect(page.locator('#field-father_name')).toHaveValue('');
+    await expect(page.locator('#step-who')).toBeVisible();
     const stored = await page.evaluate(() => localStorage.getItem('family-file-v2'));
     expect(stored).toBeNull();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    await page.getByRole('radio', { name: /^Someone else/ }).check();
+    await page.locator('.wiz-nav .btn.primary').click();
+    await expect(page.locator('#field-father_name')).toHaveValue('');
   });
 });

@@ -5,6 +5,7 @@ import ListBlock from '../../src/components/ListBlock.vue';
 import CustomRows from '../../src/components/CustomRows.vue';
 import SectionCard from '../../src/components/SectionCard.vue';
 import StepCard from '../../src/components/StepCard.vue';
+import WhoPanel from '../../src/components/WhoPanel.vue';
 import BrandMark from '../../src/components/BrandMark.vue';
 import { LISTS } from '../../src/data/lists.js';
 
@@ -187,6 +188,52 @@ describe('StepCard', () => {
     const model = { form: { father_name: '' }, lists: {}, custom: {} };
     const wrapper = mount(StepCard, { step, model });
     expect(find(wrapper, 'h1').textContent).toBe('Person 1');
+  });
+
+  it('shows the selected mode on the first basics page', () => {
+    const basicsStep = {
+      kind: 'form',
+      id: 'basics-1',
+      chapterTitle: 'The basics',
+      title: 'You',
+      lead: '',
+      blocks: [],
+      slice: null,
+      person: 1,
+      part: 1
+    };
+    const model = { form: { father_name: '' }, lists: {}, custom: {} };
+    const wrapper = mount(StepCard, { step: basicsStep, model, mode: 'self' });
+    expect(find(wrapper, '.wiz-mode').textContent).toContain('Myself');
+    expect(find(wrapper, '.mode-change')).toBeTruthy();
+  });
+});
+
+describe('WhoPanel', () => {
+  it('asks who the details are for and emits the choice', async () => {
+    let picked = '';
+    const wrapper = mount(WhoPanel, {
+      mode: '',
+      onSelect: (value) => {
+        picked = value;
+      }
+    });
+    const radios = findAll(wrapper, 'input[type="radio"]');
+    expect(radios).toHaveLength(2);
+    expect(radios.every((radio) => !radio.checked)).toBe(true);
+    expect(wrapper.container.textContent).toContain('Who are these details for?');
+    expect(wrapper.container.textContent).toContain('Myself');
+    expect(wrapper.container.textContent).toContain('Someone else');
+
+    await click(find(wrapper, 'input[value="self"]'));
+    expect(picked).toBe('self');
+  });
+
+  it('marks the saved choice', () => {
+    const wrapper = mount(WhoPanel, { mode: 'other' });
+    const other = find(wrapper, 'input[value="other"]');
+    expect(other.checked).toBe(true);
+    expect(other.closest('.who-card').classList.contains('is-selected')).toBe(true);
   });
 });
 

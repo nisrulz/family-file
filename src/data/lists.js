@@ -16,6 +16,7 @@ export const LISTS = {
     title: 'Other people to include',
     add: 'Add another person',
     lead: 'A grandparent, a dependent brother or sister, or anyone else in this file.',
+    self: { lead: 'A child, a parent, or anyone else in this file.' },
     tpl: '1fr 0.9fr 1fr 1.1fr 1.6fr',
     columns: [
       { k: 'name', label: 'Name', ph: 'Kamla Devi' },
@@ -36,7 +37,11 @@ export const LISTS = {
         k: 'who',
         label: 'Who takes it',
         ph: 'Person 1',
-        info: 'Use Person 1, Person 2, or the name of any other person in this file.'
+        info: 'Use Person 1, Person 2, or the name of any other person in this file.',
+        self: {
+          ph: 'You',
+          info: 'Use your name, Person 2, or the name of any other person in this file.'
+        }
       },
       { k: 'name', label: 'Medicine', ph: 'Telma 40' },
       { k: 'dose', label: 'Dose', ph: '40 mg, one tablet' },
@@ -121,7 +126,7 @@ export const LISTS = {
     lead: 'Add one row for each pension, including family pension and EPS.',
     tpl: '0.9fr 1.2fr 1.1fr 1.3fr 1fr 1fr',
     columns: [
-      { k: 'person', label: 'Whose', ph: 'Person 1' },
+      { k: 'person', label: 'Whose', ph: 'Person 1', self: { ph: 'You' } },
       { k: 'type', label: 'Type', ph: 'Central government, state, EPS' },
       {
         k: 'idno',
@@ -237,7 +242,7 @@ export const LISTS = {
     tpl: '1.4fr 1fr 1fr 1.5fr',
     columns: [
       { k: 'doc', label: 'Document', fixed: true },
-      { k: 'f', label: 'Person 1', ph: 'Number' },
+      { k: 'f', label: 'Person 1', ph: 'Number', self: { label: 'You' } },
       { k: 'm', label: 'Person 2', ph: 'Number' },
       { k: 'at', label: 'Original kept at', ph: 'File, locker, DigiLocker' }
     ]

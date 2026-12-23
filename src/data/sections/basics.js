@@ -2,17 +2,20 @@
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-', "Don't know"];
 
-function personPane(title, keyPrefix, relationKey, examples) {
-  return {
+function personPane(title, keyPrefix, relationKey, examples, options = {}) {
+  const relation = {
+    k: relationKey,
+    label: 'Relationship to you',
+    ph: 'Father, mother, spouse, self',
+    span: 1
+  };
+  if (options.relationSelf) relation.self = options.relationSelf;
+
+  const pane = {
     title,
     cols: 3,
     fields: [
-      {
-        k: relationKey,
-        label: 'Relationship to you',
-        ph: 'Father, mother, spouse, self',
-        span: 1
-      },
+      relation,
       {
         k: `${keyPrefix}_name`,
         label: 'Full name (as on Aadhaar)',
@@ -50,6 +53,8 @@ function personPane(title, keyPrefix, relationKey, examples) {
       { k: `${keyPrefix}_native`, label: 'Native place', ph: 'Village or town, district, state', span: 1 }
     ]
   };
+  if (options.paneSelf) pane.self = options.paneSelf;
+  return pane;
 }
 
 export const basics = {
@@ -58,22 +63,39 @@ export const basics = {
   lead:
     'Fill one side for each person. Use the names exactly as they appear on Aadhaar and PAN. ' +
     'Leave the second side empty if it does not apply. Add other people further down.',
+  self: {
+    lead:
+      'Fill your own details. Use your name exactly as it appears on Aadhaar and PAN. ' +
+      'Add your spouse or partner on the second side if it applies. Add other people further down.'
+  },
   blocks: [
     {
       kind: 'panes',
       panes: [
-        personPane('Person 1', 'father', 'first_relation', {
-          name: 'Ramesh Kumar',
-          aadhaar: '1234 5678 9012',
-          pan: 'ABCDE1234F',
-          phone: '+91 00000 00001'
-        }),
-        personPane('Person 2', 'mother', 'second_relation', {
-          name: 'Sushila Devi',
-          aadhaar: '2345 6789 0123',
-          pan: 'FGHIJ5678K',
-          phone: '+91 00000 00002'
-        })
+        personPane(
+          'Person 1',
+          'father',
+          'first_relation',
+          {
+            name: 'Ramesh Kumar',
+            aadhaar: '1234 5678 9012',
+            pan: 'ABCDE1234F',
+            phone: '+91 00000 00001'
+          },
+          { paneSelf: { title: 'You' }, relationSelf: { hidden: true } }
+        ),
+        personPane(
+          'Person 2',
+          'mother',
+          'second_relation',
+          {
+            name: 'Sushila Devi',
+            aadhaar: '2345 6789 0123',
+            pan: 'FGHIJ5678K',
+            phone: '+91 00000 00002'
+          },
+          { paneSelf: { title: 'Person 2 (optional)' }, relationSelf: { ph: 'Spouse, partner' } }
+        )
       ]
     },
     {
@@ -97,7 +119,8 @@ export const basics = {
           k: 'languages',
           label: 'Languages they speak',
           ph: 'Hindi, English, Marathi',
-          hint: 'Useful for a nurse or a new doctor.'
+          hint: 'Useful for a nurse or a new doctor.',
+          self: { label: 'Languages you speak' }
         },
         {
           k: 'english',
@@ -105,16 +128,23 @@ export const basics = {
           type: 'select',
           ph: 'Select answer',
           options: ['Yes', 'Little', 'No'],
-          optionAliases: { Some: 'Little' }
+          optionAliases: { Some: 'Little' },
+          self: { label: 'Can you read English?' }
         },
         {
           k: 'med_decider',
           label: 'Who can take medical decisions if they cannot?',
           ph: 'Anil Kumar, son, +91 00000 00003',
           span: 2,
-          info: 'A hospital asks this person for consent. Name one person and tell them.'
+          info: 'A hospital asks this person for consent. Name one person and tell them.',
+          self: { label: 'Who can take medical decisions if you cannot?' }
         },
-        { k: 'prepared_by', label: 'Prepared by (you)', ph: 'Anil Kumar, son, London' }
+        {
+          k: 'prepared_by',
+          label: 'Prepared by (you)',
+          ph: 'Anil Kumar, son, London',
+          self: { hidden: true }
+        }
       ]
     },
     { kind: 'list', key: 'people' },

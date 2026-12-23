@@ -45,15 +45,18 @@ function formatDate(date) {
   }).format(date);
 }
 
+import { effectiveMode } from './copy.js';
+
 function buildTitle(get) {
   const names = [get('father_name'), get('mother_name')].filter(Boolean);
   return names.length ? names.join(' & ') : 'Emergency information';
 }
 
-function buildMeta(get, today) {
+function buildMeta(get, today, mode) {
+  const preparedBy = mode === 'self' ? get('father_name') : get('prepared_by');
   return [
     text('For family, doctors and anyone who needs to help. Prepared by '),
-    value(get('prepared_by')),
+    value(preparedBy),
     text('. Updated '),
     text(today)
   ];
@@ -75,7 +78,8 @@ function buildPersonBlock(title, keyPrefix, get) {
   };
 }
 
-function buildBlocks(get, contact, pension) {
+function buildBlocks(get, contact, pension, mode) {
+  const firstTitle = mode === 'self' ? 'You' : 'Person 1';
   return [
     {
       title: 'In an emergency',
@@ -98,7 +102,7 @@ function buildBlocks(get, contact, pension) {
         [text('TPA helpline '), value(get('tpa'))]
       ]
     },
-    buildPersonBlock('Person 1', 'father', get),
+    buildPersonBlock(firstTitle, 'father', get),
     buildPersonBlock('Person 2', 'mother', get),
     {
       title: 'Main contact',
@@ -150,14 +154,15 @@ export function buildSummary(form, lists, options = {}) {
   const safeLists = lists && typeof lists === 'object' ? lists : {};
   const get = (key) => trimmed(safeForm[key]);
   const today = formatDate(options.today || new Date());
+  const mode = effectiveMode(options.mode);
   const contact = firstRow(safeLists.contacts, ['name', 'relation', 'phone']);
   const pension = firstPension(safeLists.pensions);
 
   return {
     title: buildTitle(get),
     today,
-    meta: buildMeta(get, today),
-    blocks: buildBlocks(get, contact, pension),
+    meta: buildMeta(get, today, mode),
+    blocks: buildBlocks(get, contact, pension, mode),
     actions: buildActions(get, contact),
     fineprint:
       'This file does not contain passwords, PINs or OTPs. Keep printed copies in a safe place. Review it once a year.'

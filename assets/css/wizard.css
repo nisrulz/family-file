@@ -256,6 +256,57 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
+.wiz-head-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-bottom: 8px;
+}
+
+.wiz-head-line .wiz-kicker {
+  margin-bottom: 0;
+}
+
+.wiz-mode {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  color: var(--muted);
+}
+
+.wiz-mode strong {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.mode-change {
+  border: 0;
+  background: none;
+  padding: 2px 6px;
+  min-height: 28px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.mode-change:hover {
+  background: var(--accent-soft);
+}
+
+.mode-change:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .wiz-page-head h1 {
   margin-bottom: 8px;
 }
@@ -411,6 +462,120 @@ body {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 16px;
+}
+
+/* Who are these details for */
+
+.who-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  margin-top: 4px;
+}
+
+.who-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 132px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--row-bg);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.who-card:hover {
+  border-color: var(--faint);
+  background: var(--surface-2);
+}
+
+.who-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.who-card:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.who-radio {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.who-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.who-card.is-selected .who-icon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.who-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 28px;
+}
+
+.who-text strong {
+  font-size: calc(19px * var(--ts));
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.who-text > span {
+  font-size: calc(15px * var(--ts));
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.who-check {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: transparent;
+}
+
+.who-card.is-selected .who-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Review */
@@ -766,6 +931,21 @@ body {
     font-size: calc(15px * var(--ts));
   }
 
+  .who-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .who-card {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .who-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
   .wiz-body .grid {
     gap: 12px;
   }
@@ -1002,6 +1182,21 @@ body {
 
 .settings-danger .btn {
   margin-top: 4px;
+}
+
+.settings-wide {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line-2);
+}
+
+.mode-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.mode-options .menu-check {
+  margin-top: 0;
 }
 
 .shortcut-list {

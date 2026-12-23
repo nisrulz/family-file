@@ -10,6 +10,7 @@
       :blocks="section.blocks"
       :model="model"
       :section-id="section.id"
+      :lists="lists"
       id-prefix="print-"
     />
   </div>
@@ -31,11 +32,12 @@ export default {
   props: {
     section: { type: Object, required: true },
     model: { type: Object, required: true },
-    number: { type: String, default: '' }
+    number: { type: String, default: '' },
+    lists: { type: Object, default: () => LISTS }
   },
   computed: {
     isEmpty() {
-      return !sectionHasData(this.section, this.model, LISTS);
+      return !sectionHasData(this.section, this.model, this.lists);
     }
   },
 };

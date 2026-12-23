@@ -24,9 +24,10 @@ src/data/lists.js          Repeatable table definitions (16 lists).
 src/data/sample.js         Default example data.
 src/data/examples.js       Example library entries and blank reset option.
 src/lib/schema.js          Field helpers and safe data key checks.
+src/lib/copy.js            Self and other-person copy, hidden fields, list variants.
 src/lib/storage.js         State normalization, save/load, backups and limits.
 src/lib/prefs.js           Versioned UI preferences: theme, nav, text size, step.
-src/lib/wizard.js          Splits sections into 57 short wizard steps.
+src/lib/wizard.js          Splits sections into 58 short wizard steps.
 src/lib/progress.js        Overall and per-section progress, section print checks.
 src/lib/overview.js        Content map chapters and readiness milestones.
 src/lib/summary.js         Builds page 1 of the printed sheet.
@@ -45,19 +46,24 @@ repo-rules/                Detailed maintenance rules.
    after load.
 2. `App.vue` loads state with `loadState()`, which normalizes untrusted JSON
    against the current schema. It loads preferences with `loadPrefs()`.
-3. `buildSteps()` turns `SECTIONS` and `LISTS` into 57 screens: welcome, form
-   pages and review.
-4. The current step renders `StepCard`, `WelcomePanel` or `ReviewPanel`.
-   `BlocksRenderer` renders grids, panes, lists, notes and custom rows from the
-   schema. Inputs bind directly to the normalized state.
-5. Deep state changes update progress and queue a save after 400 ms.
+3. `App.vue` keeps localized sections and lists for the saved mode (`self` or
+   `other`). `buildSteps()` turns them into 58 screens: welcome, the who page,
+   form pages and review. Page ids match in both modes.
+4. The current step renders `StepCard`, `WelcomePanel`, `WhoPanel` or
+   `ReviewPanel`. `BlocksRenderer` renders grids, panes, lists, notes and
+   custom rows from the schema. Inputs bind directly to the normalized state.
+   The who page stores the mode; a fresh file asks there before any form page.
+5. Deep state changes queue a save after 400 ms. Progress, the content map and
+   the summary follow the active mode. Hidden self-mode fields do not count.
 6. The print sheet always sits in the DOM outside the wizard. It renders
-   `SummarySheet` and every `SectionCard`. Print CSS hides the wizard and shows
-   the sheet. Empty sections are skipped unless `printAll` is set.
+   `SummarySheet` and every `SectionCard` from the localized sections and
+   lists. Print CSS hides the wizard and shows the sheet. Empty sections are
+   skipped unless `printAll` is set.
 7. `buildContentMap()` combines chapters, per-section progress and eight
    readiness milestones for the content map popup.
-8. The example library loads a chosen example through `normalizeState()` or
-   resets answers to an empty state without touching preferences.
+8. The example library loads a chosen example through `normalizeState()` with
+   the example's mode, or resets answers to an empty state for the who question.
+   Preferences are not touched.
 
 ## State and preferences
 
@@ -67,12 +73,16 @@ The state key is `family-file-v2`. The legacy migration key is
 ```js
 {
   version: 2,
+  mode:    '' | 'other' | 'self',
   form:    { fieldKey: 'text' },
   lists:   { listKey: [{ columnKey: 'value' }] },
   custom:  { sectionId: [{ label, value }] },
   printAll: false
 }
 ```
+
+- `mode` is part of the file, not a preference. Backups include it. Old files
+  and backups without a mode load as `'other'`. A blank file starts at `''`.
 
 The preferences key is `family-file-prefs`.
 
